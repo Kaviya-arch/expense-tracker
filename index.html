@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeVault Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>VibeVault</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-btn active" data-target="dashboard-view"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-btn" data-target="income-view"><i class="fas fa-arrow-up"></i> Income</a></li>
+                <li><a href="#" class="nav-btn" data-target="expenses-view"><i class="fas fa-arrow-down"></i> Expenses</a></li>
+            </ul>
+            
+            <div class="theme-switcher">
+                <p>Gender Theme</p>
+                <div class="toggle-container">
+                    <button id="theme-boy" class="theme-btn active"><i class="fas fa-mars"></i> Boy</button>
+                    <button id="theme-girl" class="theme-btn"><i class="fas fa-venus"></i> Girl</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- View: Dashboard -->
+            <section id="dashboard-view" class="view active">
+                <header class="dashboard-header">
+                    <img src="happy_boy.png" id="avatar-img" alt="Teen Mascot" class="mascot-img">
+                    <h1>Total Balance</h1>
+                    <h2 id="balance" class="balance-amount">$0.00</h2>
+                </header>
+
+                <div class="summary-cards">
+                    <div class="card income-card">
+                        <h3>Income</h3>
+                        <p id="income" class="money plus">+$0.00</p>
+                    </div>
+                    <div class="card expense-card">
+                        <h3>Expense</h3>
+                        <p id="expense" class="money minus">-$0.00</p>
+                    </div>
+                </div>
+
+                <div class="transactions-section">
+                    <h3>Recent Transactions</h3>
+                    <ul id="dashboard-recent-list" class="transaction-list">
+                        <!-- Mixed transactions will be injected here via JS -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- View: Income -->
+            <section id="income-view" class="view">
+                <header class="section-header">
+                    <h2><i class="fas fa-arrow-up money plus"></i> Income Records</h2>
+                </header>
+                
+                <div class="layout-grid">
+                    <div class="add-transaction-section card-container">
+                        <h3>Add New Income</h3>
+                        <form id="income-form" class="transaction-form">
+                            <div class="form-group">
+                                <label for="income-text">Description</label>
+                                <input type="text" id="income-text" placeholder="e.g. Salary, Allowance..." autocomplete="off" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="income-amount">Amount</label>
+                                <input type="number" id="income-amount" placeholder="0.00" step="0.01" required min="0.01">
+                            </div>
+                            <button type="submit" class="btn btn-income">Add Income</button>
+                        </form>
+                    </div>
+
+                    <div class="transactions-section card-container">
+                        <h3>Income History</h3>
+                        <ul id="income-list" class="transaction-list full-height">
+                            <!-- Income transactions -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Expenses -->
+            <section id="expenses-view" class="view">
+                <header class="section-header">
+                    <h2><i class="fas fa-arrow-down money minus"></i> Expense Tracker</h2>
+                </header>
+                
+                <div class="layout-grid">
+                    <div class="add-transaction-section card-container">
+                        <h3>Add New Expense</h3>
+                        <form id="expense-form" class="transaction-form">
+                            <div class="form-group">
+                                <label for="expense-text">Description</label>
+                                <input type="text" id="expense-text" placeholder="e.g. Games, Food..." autocomplete="off" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-amount">Amount</label>
+                                <input type="number" id="expense-amount" placeholder="0.00" step="0.01" required min="0.01">
+                            </div>
+                            <button type="submit" class="btn btn-expense">Add Expense</button>
+                        </form>
+                    </div>
+
+                    <div class="transactions-section card-container">
+                        <h3>Expense History</h3>
+                        <ul id="expense-list" class="transaction-list full-height">
+                            <!-- Expense transactions -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
